@@ -16,7 +16,7 @@ members = [
     "librashader-cache",
     "librashader-capi",
     "librashader-build-script",
-    "librashader-cli", "librashader-pack"]
+    "librashader-cli", "librashader-pack", "librashader-stack-processor"]
 resolver = "2"
 
 [workspace.dependencies]
