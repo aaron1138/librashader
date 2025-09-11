@@ -5,6 +5,12 @@ edition = "2021"
 
 [dependencies]
 image = { workspace = true }
-clap = { workspace = true, features = ["derive"] }
 anyhow = "1.0"
 glob = "0.3.1"
+pollster = "0.4.0"
+
+librashader = { path = "../librashader", features = ["presets", "preprocess", "stable", "runtime-wgpu"] }
+wgpu = { workspace = true, features = ["vulkan"] }
+
+# GUI dependencies
+fltk = "1.5"
