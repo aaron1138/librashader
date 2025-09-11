@@ -16,7 +16,11 @@ members = [
     "librashader-cache",
     "librashader-capi",
     "librashader-build-script",
-    "librashader-cli", "librashader-pack"]
+    "librashader-cli",
+    "librashader-pack",
+    "librashader-test",
+    "voxel-processor"
+]
 resolver = "2"
 
 [workspace.dependencies]

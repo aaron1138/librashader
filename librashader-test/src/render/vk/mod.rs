@@ -12,10 +12,10 @@ use librashader::runtime::{Size, Viewport};
 use librashader_runtime::image::{Image, UVDirection, BGRA8};
 use std::path::Path;
 
-mod base;
-mod memory;
-mod physical_device;
-mod util;
+pub mod base;
+pub mod memory;
+pub mod physical_device;
+pub mod util;
 
 pub struct Vulkan {
     vk: VulkanBase,

@@ -10,7 +10,7 @@ use std::mem::ManuallyDrop;
 use std::sync::Arc;
 
 pub struct VulkanImageMemory {
-    pub(crate) allocation: ManuallyDrop<Allocation>,
+    pub allocation: ManuallyDrop<Allocation>,
     allocator: Arc<Mutex<Allocator>>,
 }
 
@@ -52,7 +52,7 @@ impl Drop for VulkanImageMemory {
 pub struct VulkanBuffer {
     pub handle: vk::Buffer,
     device: Arc<ash::Device>,
-    allocation: ManuallyDrop<Allocation>,
+    pub allocation: ManuallyDrop<Allocation>,
     allocator: Arc<Mutex<Allocator>>,
 }
 

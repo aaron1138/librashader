@@ -1,0 +1,20 @@
+[package]
+name = "voxel-processor"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+clap = { workspace = true }
+anyhow = "1.0"
+image = { workspace = true }
+ash = { workspace = true }
+gpu-allocator = "0.27.0"
+librashader = { path = "../librashader", features = ["stable"] }
+librashader-runtime = { path = "../librashader-runtime" }
+librashader-test = { path = "../librashader-test" }
+wgpu = { workspace = true, features = ["vulkan"]}
+
+[features]
+default = ["full"]
+full = ["wgpu"]
+wgpu = ["librashader-test/wgpu"]

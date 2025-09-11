@@ -6,11 +6,11 @@ use std::ffi::CStr;
 use std::sync::Arc;
 
 pub struct VulkanBase {
-    device: Arc<ash::Device>,
-    graphics_queue: vk::Queue,
-    allocator: Arc<Mutex<Allocator>>,
-    cmd_buffer: vk::CommandBuffer,
-    pool: vk::CommandPool,
+    pub device: Arc<ash::Device>,
+    pub graphics_queue: vk::Queue,
+    pub allocator: Arc<Mutex<Allocator>>,
+    pub cmd_buffer: vk::CommandBuffer,
+    pub pool: vk::CommandPool,
 }
 
 impl From<&VulkanBase> for VulkanObjects {
@@ -23,13 +23,11 @@ impl From<&VulkanBase> for VulkanObjects {
     }
 }
 
-const KHRONOS_VALIDATION: &[u8] = b"VK_LAYER_KHRONOS_validation\0";
 const LIBRASHADER_VULKAN: &[u8] = b"librashader Vulkan\0";
 
 impl VulkanBase {
     pub fn new() -> anyhow::Result<Self> {
         let entry = unsafe { ash::Entry::load() }?;
-        let layers = [KHRONOS_VALIDATION.as_ptr().cast()];
         let app_info = vk::ApplicationInfo::default()
             .application_name(unsafe { CStr::from_bytes_with_nul_unchecked(LIBRASHADER_VULKAN) })
             .engine_name(unsafe { CStr::from_bytes_with_nul_unchecked(LIBRASHADER_VULKAN) })
@@ -39,7 +37,6 @@ impl VulkanBase {
 
         let create_info = vk::InstanceCreateInfo::default()
             .application_info(&app_info)
-            .enabled_layer_names(&layers)
             .enabled_extension_names(&[]);
 
         let instance = unsafe { entry.create_instance(&create_info, None) }?;
@@ -67,7 +64,6 @@ impl VulkanBase {
         Ok(Self {
             device: Arc::new(device),
             graphics_queue: queue,
-            // debug,
             allocator: alloc,
             pool: cmd_pool,
             cmd_buffer: buffers,
@@ -85,7 +81,6 @@ impl VulkanBase {
         instance: &ash::Instance,
         physical_device: &vk::PhysicalDevice,
     ) -> anyhow::Result<(ash::Device, vk::Queue, vk::CommandPool)> {
-        let _debug = [unsafe { CStr::from_bytes_with_nul_unchecked(KHRONOS_VALIDATION).as_ptr() }];
         let indices = super::physical_device::find_queue_family(&instance, *physical_device);
 
         let queue_info = [vk::DeviceQueueCreateInfo::default()
@@ -110,7 +105,7 @@ impl VulkanBase {
         let create_info = vk::CommandPoolCreateInfo::default()
             .flags(vk::CommandPoolCreateFlags::RESET_COMMAND_BUFFER)
             .queue_family_index(indices.graphics_family()?);
-        let pool = unsafe { device.create_command_pool(&create_info, None) }?;
+        let pool = unsafe { device.create_command_pool(&create_info, None)? };
 
         Ok((device, queue, pool))
     }
